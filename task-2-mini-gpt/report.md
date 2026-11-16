@@ -101,11 +101,11 @@ step 0: train ppl 5.07e50
 | 初始化/梯度 | 已修复，loss 无 NaN 或爆炸 |
 | 数据量 vs 参数量 | 18.7 K token 对 0.92 M 确实偏少，但缩小模型已验证无效 |
 
-结论：问题集中在 **M4 的学习与泛化**，且不属于“实现 bug”或“评估口径”。详见 `diagnosis.md`。
+结论：问题集中在 **M4 的学习与泛化**，且不属于“实现 bug”或“评估口径”。详见 4.4 节的排除清单。
 
 ### 4.5 转折：问题出在词表粒度对指标的偏置
 
-`diagnosis.md` 里注意到：1024 词表时 train 实际只用到 844 种 token，说明大量 merge 在这份 1.5 万字语料上没有统计意义。于是做了词表扫描（0.26 M、1000 步）：
+排查时注意到：1024 词表时 train 实际只用到 844 种 token，说明大量 merge 在这份 1.5 万字语料上没有统计意义。于是做了词表扫描（0.26 M、1000 步）：
 
 | 词表 | merges | 字/token | dev ppl | bpb |
 |---|---:|---:|---:|---:|
@@ -404,5 +404,3 @@ wanted to climb it. But when she did, she fell and hurt herself. ...
 | `figures/tinystories_ppl.png` | TinyStories 困惑度曲线 |
 | `samples.txt` | 唐诗四种采样样例 |
 | `samples_tinystories.txt` | TinyStories 四种采样样例 |
-| `diagnosis.md` | 未达标阶段的排查报告 |
-| `HANDOFF.md` | 交接文档（环境、坑、实验记录） |
