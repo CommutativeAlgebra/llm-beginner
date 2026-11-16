@@ -1,0 +1,20 @@
+[
+  {
+    "test": "tokenizer_roundtrip",
+    "pass": true,
+    "failures": []
+  },
+  {
+    "test": "kv_cache_equivalence",
+    "pass": true,
+    "max_abs_diff": 6.67572021484375e-06
+  },
+  {
+    "test": "perplexity_on_dev",
+    "pass": true,
+    "perplexity": 35.57,
+    "threshold": 50.0,
+    "n_tokens": 3131,
+    "dataset": "poetry"
+  }
+]

@@ -1,0 +1,30 @@
+model: 9.63M (TinyStories) | device: cuda | prompt 4 tokens
+repeat: 2 (best of) | greedy decoding
+
+[batch=1]
+ tokens    on (ms)    off (ms)   speedup
+     64      556.1       531.4      0.96x
+    128      898.9       810.7      0.90x
+    192     1214.8      1141.9      0.94x
+    224     1398.4      1280.9      0.92x
+
+[batch=8]
+ tokens    on (ms)    off (ms)   speedup
+     64      362.8       348.5      0.96x
+    128      811.5       834.7      1.03x
+    192     1155.9      1234.9      1.07x
+    224     1421.7      1558.7      1.10x
+
+[batch=16]
+ tokens    on (ms)    off (ms)   speedup
+     64      504.4       590.2      1.17x
+    128      925.6       758.8      0.82x
+    192     1314.2      1394.9      1.06x
+    224     1326.9      1795.8      1.35x
+
+[batch=32]
+ tokens    on (ms)    off (ms)   speedup
+     64      430.9       381.1      0.88x
+    128      947.3      1084.9      1.15x
+    192     1143.7      2251.4      1.97x
+    224     1332.3      3104.9      2.33x

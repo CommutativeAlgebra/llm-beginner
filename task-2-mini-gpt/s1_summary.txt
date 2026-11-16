@@ -1,0 +1,6 @@
+dev bytes=4841 | eval tokens=3072
+
+   model  params(M)  best dev ppl     bpb   step  train ppl
+   0.22M       0.22         41.96   3.421   2999      34.57
+   0.84M       0.84         35.75   3.274   2600      19.66
+   2.29M       2.29         35.81   3.276    850      22.92

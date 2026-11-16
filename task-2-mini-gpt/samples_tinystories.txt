@@ -1,0 +1,34 @@
+prompt: Once upon a time, there was a little girl named Lily.
+
+[greedy]
+Once upon a time, there was a little girl named Lily.
+Lily loved to draw with her crayons. One day, she drew a picture of a flower with lots of colors. She drew a picture of a flower and showed it to her mom. Her mom said, "Wow, Lily! You are so creative and creative! You look so creative and creative!"
+
+Lily smiled and said, "Thank you, Mommy! I love drawings!"
+
+Once upon a time, there was a little girl named Lily. She loved to play with her toys and 
+
+[temperature=0.8]
+Once upon a time, there was a little girl named Lily.
+Lily loved to play outside in the sunshine. One day, she found a shiny thing on the ground. Lily's mom was standing at the park to take it home. 
+
+"What is that thing?" asked Lily. "It's a jar of jam!"
+
+Lily thought for a moment and said, "I want to take it home." 
+
+Her mom said, "No, it's too heavy for us." But Lily didn't listen and kept playing with the 
+
+[top_k=50]
+Once upon a time, there was a little girl named Lily.
+Lily loved to play hide and seek with her friends.
+
+One day, Lily and her friends found a shiny metal stone on the ground. Lily's friend Bunny and she decided to put the jar in it. Bunny thought it was perfect and decided to keep the metal stone inside. Lily was so happy that she hopped around the house with the metal stone.
+
+Later that day, Lily woke up and looked out the window. It was the see
+
+[top_p=0.9]
+Once upon a time, there was a little girl named Lily.
+Lily loved to play outside and play outside.
+One day, she saw a big tree and wanted to climb it. But when she did, she fell and hurt herself. 
+Lily was sad, but she wanted to help herself. She asked her mom for help and together they climbed a tree to get a branch. 
+Lily felt better because she learned to respect the branch and keep her safe. She learned that sometimes, it's important to be careful

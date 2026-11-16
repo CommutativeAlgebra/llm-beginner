@@ -1,0 +1,17 @@
+tag          pos    train  eval      ppl     bpb
+s2_rope128   rope     128    64    36.77   3.300
+s2_rope128   rope     128   128    35.75   3.274
+s2_rope128   rope     128   192    37.00   3.306
+s2_rope128   rope     128   256    44.89   3.483
+s2_abs128    abs      128    64    42.60   3.435
+s2_abs128    abs      128   128    42.86   3.440
+s2_abs128    abs      128   192      N/A     N/A
+s2_abs128    abs      128   256      N/A     N/A
+s2_rope256   rope     256    64    37.15   3.310
+s2_rope256   rope     256   128    35.95   3.279
+s2_rope256   rope     256   192    35.57   3.270
+s2_rope256   rope     256   256    35.27   3.262
+s2_abs256    abs      256    64    49.92   3.580
+s2_abs256    abs      256   128    52.46   3.625
+s2_abs256    abs      256   192    52.78   3.631
+s2_abs256    abs      256   256    53.33   3.640
