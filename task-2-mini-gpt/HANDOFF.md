@@ -41,7 +41,7 @@
 换数据集时同步换 `data/`、`ckpt/best.pt`、`ckpt/tokenizer.json` 三者。
 
 TinyStories 版：`D_m=384, H=6, 层=5`（9.63 M）、vocab 2048、block 256、batch 32、
-12 000 步、lr 6e-4，约 40 分钟（RTX 4070，0.25 s/step），dev ppl 7.47（训练内口径）。
+12 000 步、lr 6e-4，约 25 分钟（RTX 4070，约 0.12 s/step），dev ppl 7.47（训练内口径）。
 
 ## 3. 环境
 
@@ -125,7 +125,7 @@ train_log_ts_10m.json  TinyStories 训练曲线
 2. 0.92 M + 1024 词表**严重过拟合**，0.26 M **欠拟合**，单纯调容量或步数都到不了 50；
 3. ppl 与词表强相关：同一模型换 256 词表能到 13.8、换 1024 是 243，而 **bpb 几乎不变**；
 4. 最终方案是「中等词表（384）+ 足够容量（0.84 M）+ 3000 步完整 cosine」，
-   ppl 35.75、bpb 从 3.59 降到 **3.334**，是真提升而非只换单位。
+   ppl 35.75、bpb 从 3.47 降到 **3.334**，是真提升而非只换单位。
 
 ## 7. 已修复的坑（不要回退）
 
@@ -175,7 +175,7 @@ S3 的开关用法（已实现）：`model.generate(ids, n, temperature=0.0, use
 # 自检（默认唐诗版，阈值 50）
 ..\.venv\Scripts\python.exe eval\run.py
 
-# TinyStories 训练（12000 步，约 40 分钟）
+# TinyStories 训练（12000 步，约 25 分钟）
 ..\.venv\Scripts\python.exe train.py --tokenizer .\ckpt\tokenizer_2048.json --ids `
     --D_m 384 --H 6 --n_layers 5 --block_size 256 --dropout 0.1 `
     --batch-size 32 --steps 12000 --lr 6e-4 --warmup 300 --eval_every 500 `
