@@ -79,6 +79,10 @@ for i, (p, c, r) in enumerate(hold, 1):
 
 margins = np.array([x["margin"] for x in rows])
 pos_rate = float((margins > 0).mean())
+sft_acc = float(np.mean([x["sft_c"] > x["sft_r"] for x in rows]))
+dpo_acc = float(np.mean([x["dpo_c"] > x["dpo_r"] for x in rows]))
+print(f"绝对打分成对准确率: SFT {sft_acc:.1%} / DPO {dpo_acc:.1%}"
+      f"（margin>0 {pos_rate:.1%}）")
 print(f"\n留出集 margin: 均值 {margins.mean():+.4f}  中位 {np.median(margins):+.4f}  "
       f">0 的比例 {pos_rate:.1%}")
 
@@ -97,7 +101,7 @@ def smooth(x, k=5):
     return np.convolve(pad, np.ones(k) / k, mode="valid")
 
 
-fig, axes = plt.subplots(1, 3, figsize=(16.5, 4.6))
+fig, axes = plt.subplots(1, 4, figsize=(21.5, 4.6))
 
 ax = axes[0]
 ax.plot(steps, margin_t, color="#bbb", lw=0.9, label="margin（逐 step）")
@@ -138,6 +142,22 @@ ax.text(0.03, 0.95, f"均值 {margins.mean():+.3f}\n中位 {np.median(margins):+
         bbox=dict(boxstyle="round", fc="white", ec="#ccc"))
 ax.grid(alpha=0.25)
 
+ax = axes[3]
+names = ["SFT-only\n（绝对打分）", "DPO\n（绝对打分）", "DPO\n（相对 SFT 的 margin）"]
+vals = [sft_acc, dpo_acc, pos_rate]
+cols = ["#868e96", "#5f3dc4", "#e8590c"]
+bars = ax.bar(names, [v * 100 for v in vals], color=cols, width=0.62)
+for b, v in zip(bars, vals):
+    ax.text(b.get_x() + b.get_width() / 2, v * 100 + 1.2, f"{v:.1%}",
+            ha="center", fontsize=10, fontweight="bold")
+ax.axhline(50, color="#c92a2a", lw=1.2, ls=":")
+ax.text(2.45, 51.5, "随机基线 50%", fontsize=8, color="#c92a2a", ha="right")
+ax.set_ylim(0, 100)
+ax.set_ylabel("chosen 胜出比例（%）")
+ax.set_title("(d) 绝对打分 vs 相对 margin：DPO 未提升绝对准确率", fontsize=11)
+ax.tick_params(axis="x", labelsize=8)
+ax.grid(alpha=0.25, axis="y")
+
 fig.suptitle("S4 · SFT-only vs SFT+DPO：reward margin 曲线与留出集验证", fontsize=13)
 fig.tight_layout()
 for ext in ("png", "pdf"):
@@ -154,6 +174,9 @@ out = {
     "dpo_logp_chosen": st.mean(x["dpo_c"] for x in rows),
     "dpo_logp_rejected": st.mean(x["dpo_r"] for x in rows),
     "margins": [round(x["margin"], 4) for x in rows],
+    "sft_pairwise_acc": sft_acc,
+    "dpo_pairwise_acc": dpo_acc,
+    "per_pair": [{k: round(v, 3) for k, v in x.items()} for x in rows],
 }
 (RUNS_DIR / "s4_holdout.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
