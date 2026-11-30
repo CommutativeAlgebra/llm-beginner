@@ -463,6 +463,37 @@ dpo : …separated by a wall… killed by a group of rebels.（剧情错）
 
 ---
 
+### 6.4 S4 · SFT-only vs SFT+DPO：reward margin 曲线与留出集验证
+
+`runs/dpo_log.json` 里有逐 step 的 margin 与 acc，另外在**训练集之外**测了一遍（9,999 对里去掉训练用掉的
+前 3,000 对，排除训练见过的 prompt 并去重后剩 5,915 对，seed 42 抽 128 对）：
+
+![S4 margin](../figures/s4_margin.png)
+
+| | 值 |
+|---|---|
+| 训练期 margin | **+0.0074 → +0.9059**（93 步） |
+| 训练期 acc | 0.500 → 0.812（最后 10 步平均 75.0%） |
+| **留出集 margin 均值 / 中位** | **+0.696 / +0.570** |
+| **留出集 margin > 0 的比例** | **78.1%（100 / 128）** |
+
+**一个反直觉的细节：DPO 并没有把 chosen 的绝对概率抬高。**
+
+| 留出集 128 对的平均序列 log 概率 | chosen | rejected |
+|---|---:|---:|
+| SFT（= DPO 的 ref） | **−883.3** | **−804.3** |
+| DPO | −890.0 | −817.9 |
+| 变化 | **−6.7** | **−13.6** |
+
+两边都降了，但 rejected 降得更狠，差值因此为正。更值得注意的是**起点上 rejected 的概率本来就比
+chosen 高**（−804.3 > −883.3）——因为序列 log 概率是对整句求和，而这份数据里 **60% 的 chosen 更长**，
+长句天然吃亏。所以 DPO 学到的不是「把好答案说得更可能」，而是「把坏答案压得比好答案更狠」。
+
+这解释了一个容易误判的现象：如果只看绝对困惑度或绝对 log 概率，会觉得 DPO 之后模型"变差了"；
+但成对偏好确实变好了（留出集 78.1% 的 margin > 0）。评价对齐效果必须用成对指标，不能用绝对似然。
+
+复现脚本：`s4_margin.py`；原始数据：`runs/s4_holdout.json`。
+
 ## 7. 遗留问题与改进方向
 
 | # | 问题 | 根因 | 可能的修法 |
@@ -479,7 +510,7 @@ dpo : …separated by a wall… killed by a group of rebels.（剧情错）
 1. **让评测直接记录停止原因**：每条回答同时保存实际解码参数、生成 token 数、末尾 token ID、停止原因和清理前文本。保留清理后的答案供阅读，用原始结果统计自问自答、异常尾巴与提前停止。
 2. **做一个只改变结束符词表行的对照**：固定数据、步数和现有 `r=8` 的 q/v LoRA，额外允许 `<|im_end|>` 对应的共享权重行参与学习，在同一留出集上比较「参考答案末尾选中结束符的比例 / 正文中过早停止的比例 / 自由生成的停止原因」。注意 `save_adapter()` 目前只保存名称含 `lora_` 的张量，做这项实验时要把新增的词表行一起存进 checkpoint。
 
-**没做的加分项**：S1（全量 vs LoRA）、S2（rank 消融）、S3（C-Eval 遗忘评估）、S4（SFT-only vs SFT+DPO 的 reward margin 曲线——数据已有，只差画图）、S5（plugin 版 SFT 贯通任务五）。
+**加分项**：**S4 已完成**（§6.4：margin 曲线 + 128 对留出集验证，78.1% 的 margin > 0，脚本 `s4_margin.py`）。**未做**：S1（全量 vs LoRA）、S2（rank 消融）、S3（C-Eval 遗忘评估）、S5（plugin 版 SFT 贯通任务五）。
 
 ---
 
@@ -543,3 +574,6 @@ $py = "C:\Users\13402\Desktop\LLM-Beginner\.venv\Scripts\python.exe"
 | `ckpt/end_row/delta.pt` | delta + meta（含训练前后 p 对照） |
 | `runs/end_row_eval.json` | delta 的三项验收数据 |
 | `runs/dpo_delta_samples.md` | DPO vs DPO+delta 逐条生成样例 |
+| `s4_margin.py` | S4：margin 曲线 + 留出集验证 |
+| `figures/s4_margin.png` | S4 图（a 训练 margin / b loss / c 留出集分布） |
+| `runs/s4_holdout.json` | S4 留出集 128 对的 margin 明细 |
