@@ -101,7 +101,8 @@ def smooth(x, k=5):
     return np.convolve(pad, np.ones(k) / k, mode="valid")
 
 
-fig, axes = plt.subplots(1, 4, figsize=(21.5, 4.6))
+fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.2))
+axes = axes.ravel()
 
 ax = axes[0]
 ax.plot(steps, margin_t, color="#bbb", lw=0.9, label="margin（逐 step）")
