@@ -1,0 +1,12 @@
+{
+  "from": "C:\\Users\\13402\\Desktop\\LLM-Beginner\\task-3-sft-dpo\\ckpt\\dpo",
+  "limit": 2000,
+  "steps": 250,
+  "lr": 0.05,
+  "n_train": 2000,
+  "n_held": 400,
+  "p_end_before": 0.00015969204832799733,
+  "p_end_after": 0.907672643661499,
+  "p_body_before": 6.678696706785558e-08,
+  "p_body_after": 0.0012204453814774752
+}

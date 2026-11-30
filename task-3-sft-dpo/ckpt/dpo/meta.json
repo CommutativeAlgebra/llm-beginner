@@ -1,0 +1,23 @@
+{
+  "stage": "dpo",
+  "base_model": "C:\\Users\\13402\\Desktop\\LLM-Beginner\\task-3-sft-dpo\\models\\Qwen2.5-0.5B",
+  "sft_ckpt": "C:\\Users\\13402\\Desktop\\LLM-Beginner\\task-3-sft-dpo\\ckpt\\sft",
+  "r": 8,
+  "alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "beta": 0.1,
+  "limit": 3000,
+  "epochs": 1,
+  "max_len": 768,
+  "batch_size": 1,
+  "grad_accum": 32,
+  "lr": 0.0001,
+  "weight_decay": 0,
+  "trainable_params": 540672,
+  "steps_done": 93,
+  "n_lora_tensors": 96
+}
